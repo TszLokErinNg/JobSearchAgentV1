@@ -68,12 +68,3 @@ This system is a early established system so there could be possible running err
 **Note:** Please run the workflow with a tunneling service(e.g ngrok), it will not work if you are running the workflow locally 😓
 
 </aside>
-
-<aside>
-📁
-
-## Attachments
-
-[Job search agent.json](Job_search_agent.json)
-
-</aside>
