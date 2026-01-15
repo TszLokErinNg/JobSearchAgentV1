@@ -1,0 +1,1807 @@
+{
+  "name": "Job search agent",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Job search",
+        "formDescription": "This is where you start your job search journey!",
+        "formFields": {
+          "values": [
+            {
+              "fieldName": "Name",
+              "fieldLabel": "Job title",
+              "placeholder": "e.g Engineer",
+              "requiredField": true
+            },
+            {
+              "fieldName": "Location",
+              "fieldLabel": "Job Location",
+              "placeholder": "e.g Toronto",
+              "requiredField": true
+            },
+            {
+              "fieldName": "Experience",
+              "fieldLabel": "Experience level",
+              "fieldType": "dropdown",
+              "defaultValue": "Entry level",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Internship"
+                  },
+                  {
+                    "option": "Entry level"
+                  },
+                  {
+                    "option": "Associate "
+                  },
+                  {
+                    "option": "Senior"
+                  },
+                  {
+                    "option": "Director"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldName": "Jobtype",
+              "fieldLabel": "Job type",
+              "fieldType": "dropdown",
+              "defaultValue": "Full-time",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Full-time "
+                  },
+                  {
+                    "option": "Part-time"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldName": "Remote",
+              "fieldLabel": "Work Mode",
+              "fieldType": "dropdown",
+              "defaultValue": "On-site",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "On-site"
+                  },
+                  {
+                    "option": "Hybrid"
+                  },
+                  {
+                    "option": "Remote"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldName": "Resume",
+              "fieldLabel": "Add resume attachment",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".pdf",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.4,
+      "position": [
+        -352,
+        -128
+      ],
+      "id": "bdf1e3d2-c64b-4bf3-8309-251fef26362e",
+      "name": "On form submission",
+      "webhookId": "d1f70a09-d2f5-4ef4-92e5-c05f74569dca"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        -128
+      ],
+      "id": "31e46428-263c-4a6e-a1d4-4421a45718fd",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1TvRgK6HpOKOQwa6JF64GN1yo6VI3rwVksAplMNKQiwI",
+          "mode": "list",
+          "cachedResultName": "JobAuto",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TvRgK6HpOKOQwa6JF64GN1yo6VI3rwVksAplMNKQiwI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Records",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TvRgK6HpOKOQwa6JF64GN1yo6VI3rwVksAplMNKQiwI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Keyword": "={{ $('On form submission').item.json.Name }}",
+            "Location": "={{ $('On form submission').item.json.Location }}",
+            "Experience Level": "={{ $('On form submission').item.json.Experience }}",
+            "Remote": "={{ $('On form submission').item.json.Remote }}",
+            "Job Type": "={{ $('On form submission').item.json.Jobtype }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Keyword",
+              "displayName": "Keyword",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Experience Level",
+              "displayName": "Experience Level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Remote",
+              "displayName": "Remote",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job Type",
+              "displayName": "Job Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        -128
+      ],
+      "id": "cfa23c48-4dc9-44b4-9ab3-c754cf88d805",
+      "name": "Append row in sheet",
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2fxxgsL29lBdsxYO",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all(); \n\nfor (const item of items) {\n  let url = \"https://www.linkedin.com/jobs/search/?f_TPR=r604800\";\n\n  const keyword = item.json.Keyword;\n  const location = item.json.Location;\n  const experienceLevel = item.json[\"Experience Level\"];\n  const remote = item.json.Remote;\n  const jobType = item.json[\"Job Type\"];\n\n  if (keyword && keyword !== \"\") {\n    url += `&keywords=${encodeURIComponent(keyword)}`;\n  }\n\n  if (location && location !== \"\") {\n    url += `&location=${encodeURIComponent(location)}`;\n  }\n\n  if (experienceLevel && experienceLevel !== \"\") {\n    const experienceLevelMap = {\n      \"Internship\": \"1\",\n      \"Entry level\": \"2\",\n      \"Associate\": \"3\",\n      \"Senior level\": \"4\",\n      \"Director\": \"5\"\n    };\n\n    const transformedExperiences = experienceLevel\n      .split(\",\")\n      .map(exp => experienceLevelMap[exp.trim()])\n      .filter(Boolean);\n\n    if (transformedExperiences.length > 0) {\n      url += `&f_E=${transformedExperiences.join(\",\")}`;\n    }\n  }\n\n  if (remote && remote !== \"\") {\n    const remoteMap = {\n      \"Remote\": \"2\",\n      \"Hybrid\": \"3\",\n      \"On-Site\": \"1\"\n    };\n\n    const transformedRemote = remote\n      .split(\",\")\n      .map(e => remoteMap[e.trim()])\n      .filter(Boolean);\n\n    if (transformedRemote.length > 0) {\n      url += `&f_WT=${transformedRemote.join(\",\")}`;\n    }\n  }\n\n  if (jobType && jobType !== \"\") {\n    const jobTypeMap = {\n      \"Full-time\": \"F\",\n      \"Part-time\": \"P\",\n      \"Contract\": \"C\",\n      \"Temporary\": \"T\",\n      \"Other\": \"O\",\n      \"Internship\": \"I\"\n    };\n\n    const transformedJobType = jobType\n      .split(\",\")\n      .map(type => jobTypeMap[type.trim()])\n      .filter(Boolean);\n\n    if (transformedJobType.length > 0) {\n      url += `&f_JT=${transformedJobType.join(\",\")}`;\n    }\n  }\n\n  // Store the generated jobs URL as an output field on the item\n  item.json.url = url;\n\n  // NEW OUTPUT FIELDS (left blank for later enrichment)\n  item.json[\"Contact Name\"] = item.json[\"Contact Name\"] ?? null;\n  item.json[\"Contact Email\"] = item.json[\"Contact Email\"] ?? null;\n\n  // Optional helper fields to use in later steps to find the contact via search\n  const title = item.json.Title || item.json.Keyword || \"\";\n  const company = item.json.Company || \"\";\n\n  const contactQuery =\n    `(hiring OR recruiter OR \"talent acquisition\" OR \"hiring manager\")` +\n    (title ? ` AND \"${title}\"` : \"\") +\n    (company ? ` AND \"${company}\"` : \"\") +\n    (location ? ` AND \"${location}\"` : \"\");\n\n  item.json.contactQuery = contactQuery;\n  item.json.hiringManagerPeopleUrl =\n    `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(contactQuery)}`;\n  item.json.hiringManagerPostsUrl =\n    `https://www.linkedin.com/search/results/content/?keywords=${encodeURIComponent(contactQuery)}&sortBy=DATE_POSTED`;\n}\n\nreturn items; \n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        688,
+        -128
+      ],
+      "id": "98c5579b-14ef-4d45-ace0-e1bcccf2370b",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "links",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        -128
+      ],
+      "id": "069a4d94-53a4-4d61-b6de-a6d35caadddb",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -80,
+        240
+      ],
+      "id": "4b3856f2-c797-4198-9707-6f376bc45c78",
+      "name": "Wait",
+      "webhookId": "868d1c05-2d1f-49cf-bd35-468bc8570448"
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "links",
+              "cssSelector": "ul.jobs-search__results-list li div a[class*=\"base-card\"]",
+              "returnValue": "attribute",
+              "attribute": "href",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        1136,
+        -128
+      ],
+      "id": "665a8a02-901e-4e97-93a2-4870cef36c22",
+      "name": "Extract Job Links"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        928,
+        -128
+      ],
+      "id": "8d777ed6-c2ea-46b8-8f83-041e100b2a0a",
+      "name": "Fetch Jobs from Linkedin",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.links }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        128,
+        240
+      ],
+      "id": "e5ad6cf4-5ce3-47e6-8684-14f025c09535",
+      "name": "Fetch Job Page",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -352,
+        192
+      ],
+      "id": "3b0086c5-af25-41a8-9985-0c836b21528f",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "title",
+              "cssSelector": "div h1"
+            },
+            {
+              "key": "company",
+              "cssSelector": "div span a"
+            },
+            {
+              "key": "location",
+              "cssSelector": "div span[class*='topcard__flavor topcard__flavor--bullet']"
+            },
+            {
+              "key": "description",
+              "cssSelector": "div.description__text.description__text--rich"
+            },
+            {
+              "key": "jobid",
+              "cssSelector": "a[data-item-type='semaphore']",
+              "returnValue": "attribute",
+              "attribute": "data-semaphore-content-urn"
+            },
+            {
+              "key": "Hiring Manager"
+            },
+            {
+              "key": "Hiring Manager's email"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        240
+      ],
+      "id": "4dc27577-1859-4d1b-8c02-6224d0724a03",
+      "name": "Parse Job Attributes"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d52d0834-83aa-4889-8be0-0ac0bc61603b",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "2ee94ed5-2d79-43a7-bf7f-f1b6dfbb6215",
+              "name": "jobid",
+              "value": "={{ $json.jobid }}",
+              "type": "string"
+            },
+            {
+              "id": "1a773474-2c57-4c6d-b616-3ae8177f5bbe",
+              "name": "applyLink",
+              "value": "={{ \"https://www.linkedin.com/jobs/view/\"+ $json.jobid.split(\":\").last() }} ",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        528,
+        240
+      ],
+      "id": "a551c6d2-369d-41be-9db2-b9b95e952152",
+      "name": "Modify Job Attributes"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1TvRgK6HpOKOQwa6JF64GN1yo6VI3rwVksAplMNKQiwI",
+          "mode": "list",
+          "cachedResultName": "JobAuto",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TvRgK6HpOKOQwa6JF64GN1yo6VI3rwVksAplMNKQiwI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 303090322,
+          "mode": "list",
+          "cachedResultName": "Linkedin",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TvRgK6HpOKOQwa6JF64GN1yo6VI3rwVksAplMNKQiwI/edit#gid=303090322"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "link": "={{ $('Modify Job Attributes').item.json.applyLink }}",
+            "Title": "={{ $('Modify Job Attributes').item.json.title }}",
+            "Company": "={{ $('Modify Job Attributes').item.json.company }}",
+            "Location": "={{ $('Modify Job Attributes').item.json.location }}",
+            "score": "={{ $json.output.score }}",
+            "Contact Name Link": "={{ $('Code in JavaScript').item.json.hiringManagerPeopleUrl }}",
+            "Contact Post Link": "={{ $('Code in JavaScript').item.json.hiringManagerPostsUrl }}"
+          },
+          "matchingColumns": [
+            "link"
+          ],
+          "schema": [
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Contact Name Link",
+              "displayName": "Contact Name Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact Post Link",
+              "displayName": "Contact Post Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1232,
+        240
+      ],
+      "id": "61831a96-7fe0-46f3-87f5-27de4f7e75de",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2fxxgsL29lBdsxYO",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "330cc300-6afb-4f75-a35a-0b4ace7f1a0c",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1680,
+        240
+      ],
+      "id": "037d9598-34c5-4f52-890e-94e221698350",
+      "name": "True if over 50"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "7981049218",
+        "message": "=Title: {{ $('Modify Job Attributes').item.json.title }}\nCompany: {{ $('Modify Job Attributes').item.json.company }}\nLocation: {{ $('Modify Job Attributes').item.json.location }}\nJob Score: {{ $json.score }}\nApply: {{ $('Modify Job Attributes').item.json.applyLink }}\nDo you look forward to applying for this job?",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "✅ Yes",
+            "disapproveLabel": "❌ No"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1952,
+        288
+      ],
+      "id": "4d60b810-0608-4f89-b8d7-1dbc3b0fd26d",
+      "name": "Job description",
+      "webhookId": "422eced9-12f9-4c5c-8b43-88639d1c99ef",
+      "credentials": {
+        "telegramApi": {
+          "id": "SaPKjpdx0lANlVvY",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data.approved }}",
+                    "rightValue": "true",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "eb7f6d05-30ae-4ee8-b115-a0438da6ca32"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Yes"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3a804781-9a55-49f1-9a8c-158b808e0dcf",
+                    "leftValue": "={{ $json.data.approved }}",
+                    "rightValue": "false",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "No"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2160,
+        320
+      ],
+      "id": "eea95f75-aca6-4922-b5ae-27a0574c6cc7",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "Resume",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "16hqU8OsXHEjUVOlmIL00Ol3GwhlQptEt",
+          "mode": "list",
+          "cachedResultName": "Auto apply system",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/16hqU8OsXHEjUVOlmIL00Ol3GwhlQptEt"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -128,
+        -128
+      ],
+      "id": "1961fb31-369a-4a8c-a2c5-45f661d9f561",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "kKoZyqLbgIdydfSv",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        32,
+        -128
+      ],
+      "id": "8c552dce-617c-414c-b94a-e753338b03c1",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "kKoZyqLbgIdydfSv",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "xiaomi/mimo-v2-flash:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        720,
+        592
+      ],
+      "id": "7997285a-c370-4991-b7dc-4ceac3a88685",
+      "name": "OpenRouter Chat Model2",
+      "credentials": {
+        "openRouterApi": {
+          "id": "t1jbuKDp4AIJzXoZ",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{ \"analysisText\": \"Here is a detailed analysis ...\", \"score\": 78 }\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        880,
+        592
+      ],
+      "id": "cd72c80f-308c-4245-9b79-3d659d3e4a04",
+      "name": "Structured Output Parser",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "folderId": "16hqU8OsXHEjUVOlmIL00Ol3GwhlQptEt",
+        "title": "=Job Matching report_{{ $('On form submission').item.json.submittedAt }}"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1232,
+        592
+      ],
+      "id": "a4ea8870-658f-480e-a88c-cc325d9a15bb",
+      "name": "Create a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "yxaecQNDq1YzemSS",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "=ANALYSIS REPORT {{ $('On form submission').item.json.submittedAt }}\n{{ $('Resume Evaulator').item.json.output.analysisText }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        592
+      ],
+      "id": "941c343f-01bb-4e28-a152-47a1af1edfd4",
+      "name": "Update a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "yxaecQNDq1YzemSS",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.documentId }}",
+          "mode": "id"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1xUa3KAcSio3hvHaP2kR1slcufpjBEUBL",
+          "mode": "list",
+          "cachedResultName": "Job Matching reports",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1xUa3KAcSio3hvHaP2kR1slcufpjBEUBL"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1664,
+        592
+      ],
+      "id": "13e97c1f-70bc-4440-9db2-aea9066a61a0",
+      "name": "Move file ",
+      "notesInFlow": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "kKoZyqLbgIdydfSv",
+          "name": "Google Drive account"
+        }
+      },
+      "notes": "Move:Job Matching report file\n"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\nYou are a helpful job matcher, you read my resume then analyze the given resume and job description and provide an overall job matching score out of 100 as well as feedback to make my score 100.\n\n\njob_description: {{ $json.description }}\nmy_resume: {{ $('Extract from File').item.json.text }}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        736,
+        240
+      ],
+      "id": "d64f8eda-9efc-4e7b-8d01-50603ef980c1",
+      "name": "Resume Evaulator",
+      "executeOnce": false,
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2496,
+        464
+      ],
+      "id": "ff20587d-447c-4ad6-9927-8266a0bfe79f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert career writer and hiring manager.\n\nTask:\nWrite a tailored, professional cover letter using:\n1. My resume\n2. The job description (JD)\n3. My provided cover letter format\n\nInstructions:\n- Strictly follow the structure, tone, and length of the provided cover letter format\n- Align my skills and experience directly with the job requirements in the JD\n- Use keywords from the JD naturally (ATS-friendly)\n- Highlight my most relevant achievements with clear impact\n- Do not invent experience or skills not found in my resume\n- Keep the language confident, concise, and professional\n- Avoid generic phrases and clichés\n\nInputs:\nResume:\n{{ $('Extract from File').item.json.text }}\n\nJob Description:\n{{ $('Modify Job Attributes').item.json.description }}\n\nCover Letter Format:\n{{ $json.text }}\nCan be found under Auto apply folder > Cover Letter Format.pdf\n\nOutput Requirements:\n- Provide only the final cover letter written in a google document and stored in the cover letters google drive folder\n- No explanations or bullet points\n- Ready to submit as-is\n- Move the google doc file to Cover letters google drive folder in the end\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1552,
+        896
+      ],
+      "id": "36986765-6857-4cd9-8595-41c2822c32ba",
+      "name": "Cover letter writer",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "model": "xiaomi/mimo-v2-flash:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1488,
+        1152
+      ],
+      "id": "fee0cf45-47f8-4ee1-9df4-50b023e5387f",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "t1jbuKDp4AIJzXoZ",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "folderId": "16hqU8OsXHEjUVOlmIL00Ol3GwhlQptEt",
+        "title": "=Cover letter_{{ $('Modify Job Attributes').item.json.title }}_{{ $('On form submission').item.json.submittedAt }}"
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        1296
+      ],
+      "id": "1487ad5f-e523-49f9-9637-468d861cdeb4",
+      "name": "Create a document in Google Docs1",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "yxaecQNDq1YzemSS",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Doc_ID_or_URL', ``, 'string') }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('actionFields0_Text', ``, 'string') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        1696,
+        1152
+      ],
+      "id": "dab560fe-2821-4515-bb58-a390dc7f64f7",
+      "name": "Update a document in Google Docs",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "yxaecQNDq1YzemSS",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1P2zo5v5dTQAhUz0g_QbVRAqHy3-59iDB",
+          "mode": "list",
+          "cachedResultName": "Cover Letter Format.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1P2zo5v5dTQAhUz0g_QbVRAqHy3-59iDB/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1232,
+        896
+      ],
+      "id": "09477de8-4928-49ba-abca-76890c349b1d",
+      "name": "Download CV format",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "kKoZyqLbgIdydfSv",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        1392,
+        896
+      ],
+      "id": "42024ab4-2cf5-42f2-9a81-6d1ced86db82",
+      "name": "Extract CV"
+    },
+    {
+      "parameters": {
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File', ``, 'string') }}",
+          "mode": "id"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1v3y4oH8BBz2FgyyZ3W4KNgvqZM1cfOgC",
+          "mode": "list",
+          "cachedResultName": "Cover letters",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1v3y4oH8BBz2FgyyZ3W4KNgvqZM1cfOgC"
+        }
+      },
+      "type": "n8n-nodes-base.googleDriveTool",
+      "typeVersion": 3,
+      "position": [
+        1808,
+        1280
+      ],
+      "id": "d2228e3e-3eda-4755-83cb-3fcb14a816a8",
+      "name": "Move file in Google Drive",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "kKoZyqLbgIdydfSv",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "7981049218",
+        "text": "=All the jobs has been loaded, please refer to the google sheet for all the generated records: <a href=\"https://docs.google.com/spreadsheets/d/1TvRgK6HpOKOQwa6JF64GN1yo6VI3rwVksAplMNKQiwI/edit?usp=drive_link\">Open Google Sheet</a>\nFeel free to submit another Job search entry!!",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3760,
+        528
+      ],
+      "id": "8ec45a8c-1688-452e-b35c-749eb7b34149",
+      "name": "Send a text message1",
+      "webhookId": "e4d07190-3bc3-4b2d-8cc4-13483db42f0a",
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "SaPKjpdx0lANlVvY",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "7981049218",
+        "message": "=I have created a job analysis report in the google drive folder: https://drive.google.com/drive/folders/{{ $('Upload file').item.json.parents[0] }}\n\nMeanwhile I have also drafted a cover letter with respect to the role that you're applying! Let me know if you want me to load up the next high matching role or end the search.\n",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "✅ Next job",
+            "disapproveLabel": "❌ End search"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2752,
+        544
+      ],
+      "id": "4afaa3b9-6c68-4ff8-a1b8-d21f72a349b1",
+      "name": "Send message and wait for response",
+      "webhookId": "e4d07190-3bc3-4b2d-8cc4-13483db42f0a",
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "SaPKjpdx0lANlVvY",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data.approved }}",
+                    "rightValue": "true",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "eb7f6d05-30ae-4ee8-b115-a0438da6ca32"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Next Job"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3a804781-9a55-49f1-9a8c-158b808e0dcf",
+                    "leftValue": "={{ $json.data.approved }}",
+                    "rightValue": "false",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "End Search"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        3024,
+        640
+      ],
+      "id": "2c39a4ac-e73b-47e1-af11-23118c0d8d01",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "Resume",
+        "returnAll": true,
+        "filter": {
+          "driveId": {
+            "mode": "list",
+            "value": "My Drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "value": "16hqU8OsXHEjUVOlmIL00Ol3GwhlQptEt",
+            "mode": "list",
+            "cachedResultName": "Auto apply system",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/16hqU8OsXHEjUVOlmIL00Ol3GwhlQptEt"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3280,
+        176
+      ],
+      "id": "ed4f5327-e5c0-4f34-850c-78bde91af291",
+      "name": "Search uploaded resume",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "kKoZyqLbgIdydfSv",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "deleteFile",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "deletePermanently": true
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3504,
+        352
+      ],
+      "id": "8d0a3fe5-a1d2-40ef-8401-7c59cfa4d23b",
+      "name": "Delete resume",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "kKoZyqLbgIdydfSv",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Additional Notes \n**Double click** to edit me. [Guide](https://docs.n8n.io/workflows/components/sticky-notes/)",
+        "height": 1088,
+        "width": 544,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1168,
+        -336
+      ],
+      "typeVersion": 1,
+      "id": "ff70e5c7-6285-47ad-aef7-bc8d30e94feb",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Form Submission Zone\n**The form will ask for a list of parameters, everything has a default label except Job title and Job location**\n**It then outputs the list of job given the job search platform url, in this case we will be using [LinkedIn](https://www.linkedin.com/jobs/search)",
+        "height": 464,
+        "width": 2000,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -384,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "7c53e1c6-b808-48c9-8c58-d3874d03bcc1",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Loop & Wait Zone\n**After the links are extracted from the url, the workflow will loop through the job links for evaluation, there will be a  5 second delay throughout each loop** ",
+        "height": 720,
+        "width": 464,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -384,
+        80
+      ],
+      "typeVersion": 1,
+      "id": "bd53a8e8-6600-4a2c-9e8f-2cc3b9b8944b",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Resume Evaluation Zone\n**The Resume Evaluator Agent will Evaluate your Resume given the job description, returns a job score out of 100**",
+        "height": 720,
+        "width": 960
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        80,
+        80
+      ],
+      "typeVersion": 1,
+      "id": "f58c98f4-379a-467c-9b4b-d69cf1eed563",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Data Appending Zone\n**The AI agent will then append the following parameters: Title, Company, Location, Job link, Job score, Contact Name page, Contact Post page**",
+        "height": 432,
+        "width": 880,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1040,
+        80
+      ],
+      "typeVersion": 1,
+      "id": "bfea0781-2506-4664-b6af-318fad69e161",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Chatbot Zone\n**An AI job advisor is deloyed to help you polish your resume and generate a cover letter**",
+        "height": 896,
+        "width": 2048,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1920,
+        80
+      ],
+      "typeVersion": 1,
+      "id": "be0007f3-df3c-48a1-9c51-6317e28b10fd",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## JOB ANALYSIS REPORT\n**Resume Evaluator agent will write a report about possible changes to make in your resume to receive a higher job score**",
+        "height": 288,
+        "width": 880,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1040,
+        512
+      ],
+      "typeVersion": 1,
+      "id": "6c579d0d-d1eb-4550-9c7d-fd9925089c8f",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## Expert Career Writer Agent\n**This AI agent helps users to write an excellent cover letter to stand out as a candidate**",
+        "height": 640,
+        "width": 880,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1040,
+        800
+      ],
+      "typeVersion": 1,
+      "id": "f8f1ddcd-e9cf-41c8-886f-ac735f711adc",
+      "name": "Sticky Note7"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Fetch Jobs from Linkedin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Fetch Job Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Job Links": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Jobs from Linkedin": {
+      "main": [
+        [
+          {
+            "node": "Extract Job Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Job Page": {
+      "main": [
+        [
+          {
+            "node": "Parse Job Attributes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Search uploaded resume",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Job Attributes": {
+      "main": [
+        [
+          {
+            "node": "Modify Job Attributes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modify Job Attributes": {
+      "main": [
+        [
+          {
+            "node": "Resume Evaulator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "True if over 50",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "True if over 50": {
+      "main": [
+        [
+          {
+            "node": "Job description",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job description": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Resume Evaulator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Resume Evaulator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a document": {
+      "main": [
+        [
+          {
+            "node": "Update a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a document": {
+      "main": [
+        [
+          {
+            "node": "Move file ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move file ": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Resume Evaulator": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create a document",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Download CV format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cover letter writer": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Cover letter writer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a document in Google Docs1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Cover letter writer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a document in Google Docs": {
+      "ai_tool": [
+        [
+          {
+            "node": "Cover letter writer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download CV format": {
+      "main": [
+        [
+          {
+            "node": "Extract CV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract CV": {
+      "main": [
+        [
+          {
+            "node": "Cover letter writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move file in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Cover letter writer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search uploaded resume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search uploaded resume": {
+      "main": [
+        [
+          {
+            "node": "Delete resume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete resume": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true,
+    "timeSavedPerExecution": 0,
+    "errorWorkflow": "9boSD2ABy2PUv6MsdUZwQ"
+  },
+  "versionId": "ba6f6ae1-677a-4f29-a49f-ef7a08c5a06b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3f212a35e45f64a5b7912a81e8d71b04b9a4e190a296ece62bcd565b356af890"
+  },
+  "id": "aTtdPgjVi1T8Rjrd",
+  "tags": []
+}
